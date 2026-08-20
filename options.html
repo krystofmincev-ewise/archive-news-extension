@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Archive News settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <p class="eyebrow">ARCHIVE NEWS</p>
+        <h1>Choose your publishers</h1>
+        <p class="intro">
+          Enabled publishers automatically route recognized article URLs through
+          archive.ph. Home pages, section pages, and account pages are left alone.
+        </p>
+      </header>
+
+      <section class="panel archive-panel" aria-labelledby="archive-heading">
+        <div>
+          <h2 id="archive-heading">Archive address</h2>
+          <p>archive.ph is preferred. Its aliases are available for blocked networks.</p>
+        </div>
+        <label>
+          <span class="sr-only">Archive address</span>
+          <select id="archive-origin">
+            <option value="https://archive.ph">archive.ph (preferred)</option>
+            <option value="https://archive.is">archive.is</option>
+            <option value="https://archive.li">archive.li</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel add-panel" aria-labelledby="add-heading">
+        <div>
+          <h2 id="add-heading">Add another site</h2>
+          <p>Paste a domain or any URL from the site.</p>
+        </div>
+        <form id="add-site-form">
+          <label class="sr-only" for="domain-input">Domain or URL</label>
+          <input
+            id="domain-input"
+            type="text"
+            inputmode="url"
+            autocomplete="off"
+            placeholder="example.com"
+          >
+          <button type="submit">Add site</button>
+        </form>
+        <p id="message" class="message" role="status"></p>
+      </section>
+
+      <section class="list-header">
+        <div>
+          <h2>Publisher list</h2>
+          <p id="publisher-count"></p>
+        </div>
+        <div class="small-actions">
+          <button id="enable-all" type="button">Enable all</button>
+          <button id="disable-all" type="button">Disable all</button>
+        </div>
+      </section>
+
+      <section id="publisher-list" class="publisher-list" aria-live="polite"></section>
+
+      <footer>
+        <button id="restore-defaults" class="restore-button" type="button">
+          Restore built-in defaults
+        </button>
+        <p>Settings are stored only in this Chrome profile.</p>
+      </footer>
+    </main>
+
+    <template id="publisher-row-template">
+      <article class="publisher-row">
+        <label>
+          <input class="publisher-toggle" type="checkbox">
+          <span>
+            <strong class="publisher-name"></strong>
+            <small class="publisher-domain"></small>
+          </span>
+        </label>
+        <button class="remove-button" type="button" hidden>Remove</button>
+      </article>
+    </template>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

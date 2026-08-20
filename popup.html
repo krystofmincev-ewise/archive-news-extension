@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Archive News</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div>
+          <h1>Archive News</h1>
+          <p class="eyebrow">ARTICLE ARCHIVE ROUTER</p>
+        </div>
+      </header>
+
+      <section class="current-page" aria-live="polite">
+        <p id="source" class="source">Checking this tab…</p>
+        <p id="status" class="status">Loading your settings.</p>
+      </section>
+
+      <button id="open-archive" class="button button-primary" type="button">
+        Open this page in archive.ph
+      </button>
+
+      <section class="preferences" aria-label="Redirect preferences">
+        <label class="toggle-row">
+          <span>
+            <strong>Automatic redirects</strong>
+            <small>Only recognized article URLs</small>
+          </span>
+          <input id="automatic-redirects" type="checkbox">
+        </label>
+
+        <label id="site-toggle-row" class="toggle-row" hidden>
+          <span id="site-toggle-label">Auto-redirect this site</span>
+          <input id="site-toggle" type="checkbox">
+        </label>
+      </section>
+
+      <button id="manage-sites" class="button button-secondary" type="button">
+        Manage publisher list
+      </button>
+
+      <footer>
+        Runs locally. No analytics, accounts, or remote code.
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

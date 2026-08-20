@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Archive News",
+  "version": "2.0.0",
+  "description": "Open articles from your chosen news sites through archive.ph.",
+  "minimum_chrome_version": "101",
+  "permissions": [
+    "activeTab",
+    "declarativeNetRequestWithHostAccess",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.ft.com/*",
+    "*://*.wsj.com/*",
+    "*://*.nytimes.com/*",
+    "*://*.economist.com/*",
+    "*://*.independent.co.uk/*",
+    "*://*.bloomberg.com/*",
+    "*://*.wired.com/*",
+    "*://*.businessinsider.com/*",
+    "*://*.theinformation.com/*",
+    "*://*.fortune.com/*",
+    "*://*.forbes.com/*",
+    "*://*.fastcompany.com/*",
+    "*://*.hbr.org/*",
+    "*://*.barrons.com/*",
+    "*://*.technologyreview.com/*",
+    "*://*.theatlantic.com/*",
+    "*://*.newyorker.com/*",
+    "*://*.washingtonpost.com/*",
+    "*://*.latimes.com/*",
+    "*://*.nymag.com/*",
+    "*://*.time.com/*",
+    "*://*.thetimes.co.uk/*",
+    "*://*.telegraph.co.uk/*",
+    "*://*.vanityfair.com/*",
+    "*://*.foreignpolicy.com/*",
+    "*://*.foreignaffairs.com/*",
+    "*://*.nationalgeographic.com/*",
+    "*://*.rollingstone.com/*",
+    "*://*.spectator.co.uk/*",
+    "*://*.newrepublic.com/*",
+    "*://*.newstatesman.com/*",
+    "*://*.asia.nikkei.com/*",
+    "*://*.scmp.com/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Archive News",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
